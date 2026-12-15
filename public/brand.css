@@ -1,0 +1,28 @@
+:root {
+  --p-bg: #fffefa; --p-surface: #f5f5f2; --p-ink: #181b21; --p-muted: #66696b;
+  --p-accent: #ff6b35; --p-accent-ink: #111111; --p-action: #ff6b35; --p-action-ink: #111111;
+  --p-inv-bg: #181b21; --p-inv-surface: #25282e; --p-inv-ink: #fffefa; --p-inv-muted: #9e9fa0;
+  --p-inv-accent: #ff6b35; --p-inv-accent-ink: #111111; --p-inv-action: #ff6b35; --p-inv-action-ink: #111111;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+
+.nav__logo img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.nav__logo {
+  letter-spacing: -.04em;
+}
+:focus-visible {
+  outline: 3px solid #ad3709;
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .nav__logo img { width: 30px; height: 30px; }
+}

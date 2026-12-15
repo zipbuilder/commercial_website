@@ -1,137 +1,95 @@
 <script lang="ts">
-  const features = [
+  const steps = [
     {
-      icon: '⏱️',
-      title: 'GPS Time Tracking',
-      description: 'Accurately track installation time and labor costs across multiple projects using mobile GPS location.'
+      title: 'Log time on site',
+      body: 'Installers use mobile GPS to record hours. Contractors can track labor costs across projects.',
+      screen: 'Time log',
+      rows: [['Project', 'North Tower'], ['Clock in', '8:15 am'], ['Clock out', '3:45 pm']],
+      result: '7 hr 30 min',
+      label: 'Time on site'
     },
     {
-      icon: '/appliances/010-gas-stove.png',
-      isImage: true,
-      title: 'Installation Management',
-      description: 'Monitor appliance installations from delivery to completion with real-time updates from installers.'
+      title: 'Report a blocker',
+      body: 'An installer adds a photo and a note. The contractor and distributor both see the update.',
+      screen: 'Blocker report',
+      rows: [['Unit', '1202'], ['Appliance', 'Dishwasher'], ['Installer note', 'Water supply line missing.']],
+      result: 'Blocked',
+      label: 'Status'
     },
     {
-      icon: '🔧',
-      title: 'Blocker Tracking',
-      description: 'Document, report and resolve blockers efficiently with photo uploads, notes and statuses that automatically keep contractors and distributors informed.'
-    },
-    {
-      icon: '💰',
-      title: 'Billing Statements',
-      description: 'Generate professional invoices and billing statements with automated calculations.'
-    },
-    {
-      icon: '🔄️',
-      title: 'Contractor & Distributor Synchronization',
-      description: 'Automatically coordinate complex high-rise building projects between contractors and distributors.'
-    },
-    {
-      icon: '📱',
-      title: 'Mobile Ready',
-      description: 'Access all features on-site with our mobile-optimized interface.'
+      title: 'Bill for completed work',
+      body: 'ZipBuilder calculates totals and prepares invoices and billing statements for completed installations.',
+      screen: 'Billing statement',
+      rows: [['Project', 'North Tower'], ['Unit 1201', '5 appliances'], ['Unit 1203', '5 appliances']],
+      result: '10 appliances',
+      label: 'Ready to bill'
     }
   ]
 </script>
 
-<section class="features">
-  <div class="container">
-    <div class="section-header">
-      <h2>Everything You Need to Streamline Operations</h2>
-      <p>Built specifically for appliance installation contractors and commercial distributors</p>
+<section class="section" id="workflow" data-moment="pinned-chapters" aria-labelledby="workflow-title">
+  <div class="wrap mo-pc__grid">
+    <div class="mo-pc__text">
+      <h2 id="workflow-title">From site work to billing</h2>
+      <ol class="mo-pc__steps">
+        {#each steps as step}
+          <li class="mo-pc__step">
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit">
+              <div class="ticket ui">
+                <div class="heading"><img src="/ZB.png" alt="" width="28" height="28">{step.screen}</div>
+                {#each step.rows as [label, value]}
+                  <div class="entry"><span>{label}</span><strong>{value}</strong></div>
+                {/each}
+                <div class="result"><span>{step.label}</span><strong>{step.result}</strong></div>
+              </div>
+            </figure>
+          </li>
+        {/each}
+      </ol>
     </div>
-
-    <div class="features-grid">
-      {#each features as feature}
-        <div class="feature-card">
-          <div class="feature-icon">
-            {#if feature.isImage}
-              <img src={feature.icon} alt={feature.title} class="icon-image" />
-            {:else}
-              {feature.icon}
-            {/if}
-          </div>
-          <h3>{feature.title}</h3>
-          <p>{feature.description}</p>
-        </div>
-      {/each}
-    </div>
+    <div class="mo-pc__visuals frame"></div>
   </div>
 </section>
 
 <style>
-  .features {
-    padding: 5rem 1rem;
-    background-color: var(--color-light);
+  .ticket {
+    width: min(100%, 420px);
+    background: #fff;
+    color: #181b21;
+    padding: clamp(16px, 2vw, 32px);
+    border-radius: var(--r-md);
+    box-shadow: 0 8px 24px #213d5714, 0 1px 3px #213d5720;
+    font: 400 16px/1.4 var(--font-text);
+    font-variant-numeric: tabular-nums;
   }
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
+  .entry, .result, .heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 14px;
   }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 4rem;
+  .heading {
+    padding-top: 0;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -.03em;
   }
-
-  .section-header h2 {
-    margin-bottom: 1rem;
+  .entry, .result { justify-content: space-between; border-top: 1px solid var(--line); }
+  .entry span { color: #556270; flex-shrink: 0; }
+  strong { font-weight: 500; text-align: right; }
+  .result { padding-bottom: 0; }
+  .result strong { color: #a0380f; }
+  @media (max-width: 1199px), (max-height: 720px) {
+    .ticket { padding: 16px; font-size: 14px; }
+    .entry, .result { padding-block: 8px; }
+    .heading { padding-bottom: 8px; font-size: 16px; }
   }
-
-  .section-header p {
-    font-size: 1.25rem;
-    color: var(--color-text-secondary);
+  @media (max-width: 1023px) {
+    .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; padding: 16px; }
   }
-
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2rem;
-  }
-
-  .feature-card {
-    background-color: var(--color-white);
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .feature-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-  }
-
-  .feature-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-  }
-
-  .icon-image {
-    height: 60px;
-    width: 60px;
-    object-fit: contain;
-  }
-
-  .feature-card h3 {
-    color: var(--color-primary);
-    margin-bottom: 0.75rem;
-    font-size: 1.5rem;
-  }
-
-  .feature-card p {
-    color: var(--color-text-secondary);
-    line-height: 1.6;
-  }
-
-  @media (max-width: 768px) {
-    .features {
-      padding: 3rem 1rem;
-    }
-
-    .features-grid {
-      grid-template-columns: 1fr;
-    }
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .mo-pc__visual.mo-pc__visual--lit { padding: 16px; }
   }
 </style>
