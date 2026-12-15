@@ -1,180 +1,164 @@
 <script lang="ts">
-  import WaitlistForm from './WaitlistForm.svelte'
+  import FloorSelect from './FloorSelect.svelte'
+  import Tower from './Tower.svelte'
+  import { statuses, unitsOn } from './installation'
+
+  let { floor = $bindable() }: { floor: number } = $props()
+  const units = $derived(unitsOn(floor))
+  const items = $derived(units.flatMap(unit => unit.items))
+  const totals = $derived(statuses.map(status => items.filter(item => item.status === status).length))
 </script>
 
-<section class="header">
-  <div class="header-container">
-    <div class="header-brand">
-      <h1>ZipBuilder</h1>
-    </div>
-    <div class="header-logo">
-      <img src="/ZB.png" alt="ZipBuilder Logo" />
-    </div>
-  </div>
-</section>
-<section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-text">
-        <h1>Transform Your Appliance Installation Business</h1>
-        <p class="tagline">
-          The all-in-one Appliance Installation Management Software (AIMS) designed for contractors and commercial distributors working in residential high-rise projects.
-        </p>
-        <div class="features-preview">
-          <div class="feature-badge">⏱️ GPS Time Tracking</div>
-          <div class="feature-badge"><img src="/appliances/010-gas-stove.png" alt="Installation" class="badge-icon" /> Installation Management</div>
-          <div class="feature-badge">🔧 Blocker Tracking</div>
-          <div class="feature-badge">💰 Billing Statements</div>
-          <div class="feature-badge">🔄 Contractor & Distributor Synchronization</div>
+<section class="hero hero--centred" data-enter aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="hero__c">
+        <span class="pill"><span class="signal"></span><span class="product-name">ZipBuilder AIMS</span>Waitlist open</span>
+        <h1 id="hero-title">Software for appliance installers</h1>
+        <p class="hero__lead">Track installations across high-rise projects, share blockers with distributors and bill for completed work.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#waitlist">Join the waitlist</a>
+          <a class="btn btn--secondary" href="#units">Try the 30-unit demo</a>
         </div>
       </div>
-      <div class="hero-form">
-        <WaitlistForm />
+      <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="12"
+        data-fx-palette={JSON.stringify({ bg: '#c6d7e7', surface: '#f4f6f9', ink: '#233c56', accent: '#789bbc' })}>
+        <div class="ly-piece summary ui" role="group" aria-label="North Tower installation preview">
+          <div class="project-bar">
+            <div class="project">
+              <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" fill="none" aria-hidden="true">
+                <path d="M2 21h20M4 21V4l10-2v19m0-14 6 2v12M8 7h2m-2 4h2m-2 4h2m-2 6v-2h2v2m7-9v1m0 3v1"/>
+              </svg>
+              North Tower <span class="project-label">Installation overview</span>
+            </div>
+            <FloorSelect bind:floor />
+          </div>
+          <div class="overview">
+            <div class="progress">
+              <div class="counts" aria-live="polite" aria-atomic="true">
+                {#each statuses as status, i}
+                  <div data-status={status}>
+                    <span><i class="dot"></i>{status}</span>
+                    <strong>{totals[i]}</strong>
+                  </div>
+                {/each}
+              </div>
+              <div class="segments" aria-hidden="true">
+                {#each statuses as status, i}
+                  {#each Array(totals[i]) as _}
+                    <i data-status={status}></i>
+                  {/each}
+                {/each}
+              </div>
+              <div class="project-rows">
+                {#each units as unit}
+                  <div class="project-line">
+                    <span>Unit {unit.number}</span>
+                    <span>{unit.installed} of {unit.items.length} installed</span>
+                    <span class="status" data-status={unit.status}>{unit.status}</span>
+                  </div>
+                {/each}
+              </div>
+            </div>
+            <div class="model"><Tower {floor} /></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .header {
-    background-color: var(--color-white);
-    padding: 1rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    position: relative;
+  .signal {
+    width: 7px;
+    height: 7px;
+    background: #e5531a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #ffe3d8;
+    margin-right: 4px;
   }
-
-  .header-container {
-    margin: 0 auto;
+  .pill .product-name { padding-right: 8px; border-right: 1px solid var(--line); }
+  .summary {
+    background: #fff;
+    border-radius: var(--r-md);
+    border: 1px solid #fff;
+    box-shadow: 0 16px 48px #152d4a26, 0 0 0 5px #ffffff40;
+    overflow: hidden;
+  }
+  .project-bar, .project {
     display: flex;
     align-items: center;
-    justify-content: center;
-    position: relative;
-    padding: 0 1rem;
-  }
-
-  .header-brand {
-    position: absolute;
-    left: 0;
-  }
-
-  .header-brand h1 {
-    margin: 0;
-    font-size: 1.5rem;
-    color: var(--color-primary);
-    font-weight: 700;
-  }
-
-  .header-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .header-logo img {
-    height: 50px;
-    width: auto;
-    object-fit: contain;
-  }
-
-  .hero {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-    color: var(--color-white);
-    padding: 4rem 1rem;
-    min-height: 90vh;
-    display: flex;
-    align-items: center;
-  }
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
-  }
-
-  .hero-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .hero-text h1 {
-    color: var(--color-white);
-    margin-bottom: 1.5rem;
-  }
-
-  .tagline {
-    font-size: 1.25rem;
-    color: var(--color-light);
-    margin-bottom: 2rem;
-    line-height: 1.8;
-  }
-
-  .features-preview {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  .feature-badge {
-    background-color: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(10px);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
+    gap: 8px;
     font-weight: 500;
-    color: var(--color-white);
+    font-size: 16px;
+    letter-spacing: -.02em;
+  }
+  .project-bar {
+    padding: 10px 24px;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  .project svg { color: #c43e10; }
+  .project-label {
+    margin-left: 8px;
+    padding-left: 16px;
+    font-size: 14px;
+    color: #576474;
+    border-left: 1px solid var(--line);
+  }
+  .overview { display: grid; grid-template-columns: 60% 40%; }
+  .model {
+    position: relative;
+    background-color: #f2f6fa;
+    background-image: radial-gradient(#c8d3df .8px, transparent .9px);
+    background-size: 12px 12px;
+    border-left: 1px solid var(--line);
+  }
+  .progress { padding: 24px 32px; }
+  .counts { display: grid; grid-template-columns: 1fr 1.25fr 1fr; }
+  .counts span {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 7px;
+    color: #485363;
+    font-size: 14px;
   }
-
-  .badge-icon {
-    height: 18px;
-    width: 18px;
-    object-fit: contain;
+  .counts strong { font: 500 36px/1.4 var(--font-text); letter-spacing: -.04em; }
+  .segments { display: flex; gap: 3px; margin: 8px 0 20px; }
+  .segments i { flex: 1; height: 16px; border-radius: 3px; background: var(--state); }
+  .project-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 12px;
+    font-size: 14px;
+    border-top: 1px solid var(--line);
   }
-
-  .hero-form {
-    background-color: var(--color-white);
-    padding: 2.5rem;
-    border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  .project-line span:nth-child(2) { color: #586574; }
+  @media (max-width: 900px) {
+    .project-label { display: none; }
+    .overview { grid-template-columns: 62% 38%; }
+    .progress { padding: 20px 16px; }
+    .counts span { font-size: 13px; gap: 4px; }
+    .project-line { padding-block: 7px; }
+    .project-line span:nth-child(2) { display: none; }
   }
-
-  @media (max-width: 768px) {
-    .header-container {
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .header-brand {
-      position: static;
-    }
-
-    .header-brand h1 {
-      font-size: 1.25rem;
-    }
-
-    .header-logo img {
-      height: 40px;
-    }
+  @media (max-width: 730px) {
+    .product-name { display: none; }
+    .overview { grid-template-columns: 1fr; }
+    .project-rows { display: none; }
+    .model { height: 300px; border: 0; }
+    .progress { padding: 12px; }
+    .counts strong { font-size: 23px; }
+    .segments { margin: 4px 0; gap: 2px; }
+    .segments i { height: 10px; }
+    .project-bar { padding: 6px 12px; }
+    .project { font-size: 14px; }
+    .counts span { font-size: 12px; }
   }
-
-  @media (max-width: 968px) {
-    .hero {
-      padding: 3rem 1rem;
-      min-height: auto;
-    }
-
-    .hero-content {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-    }
-
-    .features-preview {
-      justify-content: center;
-    }
+  @media (max-width: 370px) {
+    .project svg, .counts .dot { display: none; }
+    .project-bar { padding-inline: 6px; }
+    .progress { padding-inline: 6px; }
   }
 </style>

@@ -1,21 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/ZB.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="ZipBuilder AIMS - Appliance Installation Management Software for contractors and distributors working in high-rise residential buildings." />
-    <title>ZipBuilder</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="site-kind" content="software">
+    <meta name="page-type" content="software">
+    <title>ZipBuilder AIMS | Software for appliance installers</title>
+    <meta name="description" content="Manage appliance installations in residential high-rises, share field updates with distributors and prepare invoices with ZipBuilder AIMS.">
+    <meta name="theme-color" content="#fffefa">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ZipBuilder AIMS | Software for appliance installers">
+    <meta property="og:description" content="Track high-rise appliance installations from delivery to billing. Join the ZipBuilder waitlist.">
+    <meta property="og:image" content="/share.jpg">
+    <meta property="og:image:alt" content="ZipBuilder floor overview showing installation progress and a high-rise with floor 12 highlighted">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/ZB.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/taste/system.css">
+    <link rel="stylesheet" href="/taste/ui/cards.css">
+    <link rel="stylesheet" href="/taste/ui/base.css">
+    <link rel="stylesheet" href="/taste/motion/motion.css">
+    <link rel="stylesheet" href="/taste/backgrounds/backgrounds.css">
+    <link rel="stylesheet" href="/taste/layout/layout.css">
+    <link rel="stylesheet" href="/taste/moments/pinned-chapters/moment.css">
+    <link rel="stylesheet" href="/brand.css">
+    <script>
+      document.documentElement.classList.add('m-enter', 'mo-js')
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700)
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500)
+    </script>
+    <script src="/taste/backgrounds/backgrounds.js"></script>
   </head>
   <body>
-    <!-- Hidden form for Netlify detection -->
-    <form name="waitlist" netlify netlify-honeypot="bot-field" hidden>
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <input type="text" name="company" />
+    <!-- Software. Centred hero, ZipBuilder colours and logo, Geist, sky, gradient-mesh.
+         Centre nav (no photos for the mega menu), surface pairs, arrow buttons,
+         pinned workflow chapters, type close with waitlist form and footer columns. -->
+    <form name="waitlist" method="POST" action="/success.html" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field">
+      <input type="text" name="name">
+      <input type="email" name="email">
+      <input type="text" name="company">
     </form>
-
-    <div id="app"></div>
+    <!--app-html-->
     <script type="module" src="/src/main.ts"></script>
+    <!-- These public modules read the DOM after Svelte mounts or hydrates. -->
+    <script type="module" src="/taste/system.js"></script>
+    <script type="module" src="/taste/layout/layout.js"></script>
+    <script type="module" src="/taste/motion/motion.js"></script>
   </body>
 </html>
