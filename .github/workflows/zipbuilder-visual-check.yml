@@ -1,0 +1,42 @@
+name: ZipBuilder branch design checks
+on:
+  push:
+    branches: [codex/zipbuilder-installation-site]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KIT: .agents/skills/design-taste-frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node "$KIT/scripts/gate.mjs" --start dist/index.html --root dist --kind software --category "appliance installation" --primary "Join the waitlist"
+      - run: npm run build
+      - run: npm run check
+        if: always()
+      - name: Viewport checks
+        if: always()
+        run: node "$KIT/assets/layout/check.mjs" --url dist/index.html --root dist --profile .taste-skill/chrome-layout --sizes 1440x900,390x844,1024x768,820x1180,768x1024 --shots shots
+      - name: Design gate
+        if: always()
+        run: node "$KIT/scripts/gate.mjs" dist/index.html --root dist
+      - name: Performance
+        if: always()
+        run: node "$KIT/scripts/perf.mjs" dist/index.html --root dist --profile .taste-skill/chrome-perf
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zipbuilder-layout
+          path: shots
+          retention-days: 1
