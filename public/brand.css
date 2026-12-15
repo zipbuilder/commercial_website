@@ -1,5 +1,5 @@
 :root {
-  --p-bg: #fffefa; --p-surface: #f5f5f2; --p-ink: #181b21; --p-muted: #66696b;
+  --p-bg: #fffefa; --p-surface: #f5f5f2; --p-ink: #181b21; --p-muted: #484c52;
   --p-accent: #ff6b35; --p-accent-ink: #111111; --p-action: #ff6b35; --p-action-ink: #111111;
   --p-inv-bg: #181b21; --p-inv-surface: #25282e; --p-inv-ink: #fffefa; --p-inv-muted: #9e9fa0;
   --p-inv-accent: #ff6b35; --p-inv-accent-ink: #111111; --p-inv-action: #ff6b35; --p-inv-action-ink: #111111;

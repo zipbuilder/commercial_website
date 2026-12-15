@@ -91,3 +91,11 @@ footer#waitlist > .wrap {
   height: auto;
   grid-template-rows: 1fr auto;
 }
+
+.hero__window[data-fx] { background-color: #ceddec; }
+.hero__window[data-fx] canvas { mix-blend-mode: soft-light; }
+.faq-intro svg { margin-bottom: var(--s-5); }
+@media (max-width: 639px) {
+  .faq-intro { display: flex; gap: 12px; align-items: center; }
+  .faq-intro svg { width: 32px; height: 32px; margin: 0; }
+}

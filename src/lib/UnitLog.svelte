@@ -15,7 +15,7 @@
       <p class="span-6">Choose a floor and a unit to see which appliances are in place and what’s holding up the rest.</p>
     </div>
 
-    <div class="app ui" role="group" aria-label="Interactive installation log">
+    <div class="app ui ui-unit-log" role="group" aria-label="Interactive installation log">
       <div class="units app__pane app__pane--list">
         <div class="bar">
           <strong>North Tower</strong>
@@ -44,7 +44,7 @@
         </div>
         {#each unit.items as item}
           <div class="item">
-            <img width="26" height="26" src={item.icon} alt="">
+            <img loading="lazy" width="26" height="26" src={item.icon} alt="">
             <span>{item.name}</span>
             <span class="status" data-status={item.status}>{item.status}</span>
           </div>
@@ -79,11 +79,11 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: clamp(52px, 7svh, 72px);
+    min-height: clamp(52px, 8svh, 80px);
     padding: 4px 32px;
     border-bottom: 1px solid var(--line);
   }
-  .bar { justify-content: space-between; min-height: 72px; }
+  .bar { justify-content: space-between; min-height: 80px; }
   .bar strong { font-size: 20px; font-weight: 500; letter-spacing: -.03em; }
   .bar span { font-size: 14px; color: #536071; }
   .unit-select { display: none; }

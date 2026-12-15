@@ -3,7 +3,7 @@ import './app.css'
 import App from './App.svelte'
 
 const app = mount(App, {
-  target: document.getElementById('app')!,
+  target: document.body,
 })
 
 // The design kit reads the DOM on import. Mount the components first.

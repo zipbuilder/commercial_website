@@ -13,8 +13,8 @@
   ]
 </script>
 
-{#snippet logo()}
-  <a href="#top" class="nav__logo"><img src="/ZB.png" alt="" width="38" height="38">ZipBuilder</a>
+{#snippet logo(lazy = false)}
+  <a href="#top" class="nav__logo"><img loading={lazy ? "lazy" : "eager"} src="/ZB.png" alt="" width="38" height="38">ZipBuilder</a>
 {/snippet}
 
 <header class="nav nav--centre">
@@ -43,7 +43,14 @@
   <Features />
   <section id="questions" class="section" aria-labelledby="questions-title">
     <div class="wrap grid">
-      <h2 class="span-6" id="questions-title">Common questions</h2>
+      <div class="span-6 faq-intro">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true">
+          <path d="M18 30h29a5 5 0 0 1 5 5v15l-8-6H26a8 8 0 0 1-8-8Z" fill="#ff6b35" stroke="#ff6b35"/>
+          <path d="M4 15a9 9 0 0 1 9-9h20a9 9 0 0 1 9 9v11a9 9 0 0 1-9 9H15L4 43Z" fill="var(--bg)" stroke="currentColor"/>
+          <path d="M18 17a5 5 0 1 1 7 4.6q-2 .9-2 3M23 29v.1" stroke="currentColor"/>
+        </svg>
+        <h2 id="questions-title">Common questions</h2>
+      </div>
       <div class="faq span-6">
         <div class="faq__item">
           <h3>Who is ZipBuilder AIMS for?</h3>
@@ -54,15 +61,15 @@
           <p>Use a phone to track time with GPS, update installation status and attach photos to a blocker.</p>
         </div>
         <div class="faq__item">
-          <h3>Who sees a blocker?</h3>
+          <h3>Who sees installation issues?</h3>
           <p>Both the contractor and distributor see the installer’s notes and status updates as the issue gets resolved.</p>
         </div>
         <div class="faq__item">
-          <h3>How does billing work?</h3>
+          <h3>How does ZipBuilder handle billing?</h3>
           <p>ZipBuilder calculates totals and generates invoices and billing statements for your projects.</p>
         </div>
         <div class="faq__item">
-          <h3>When can I get access?</h3>
+          <h3>When can I use ZipBuilder?</h3>
           <p>ZipBuilder is taking waitlist signups. We’ll email you when it launches.</p>
         </div>
       </div>
@@ -83,7 +90,7 @@
     </div>
     <div class="closing__links">
       <div class="footer__legal">
-        {@render logo()}
+        {@render logo(true)}
         <nav aria-label="Footer">
           {#each links as [label, href]}
             <a class="link" {href}>{label}</a>

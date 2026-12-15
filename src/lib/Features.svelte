@@ -1,7 +1,7 @@
 <script lang="ts">
   const steps = [
     {
-      title: 'Log time on site',
+      title: 'Track hours on site',
       body: 'Installers use mobile GPS to record hours. Contractors can track labor costs across projects.',
       screen: 'Time log',
       rows: [['Project', 'North Tower'], ['Clock in', '8:15 am'], ['Clock out', '3:45 pm']],
@@ -9,7 +9,7 @@
       label: 'Time on site'
     },
     {
-      title: 'Report a blocker',
+      title: 'Attach photos to a blocker',
       body: 'An installer adds a photo and a note. The contractor and distributor both see the update.',
       screen: 'Blocker report',
       rows: [['Unit', '1202'], ['Appliance', 'Dishwasher'], ['Installer note', 'Water supply line missing.']],
@@ -17,7 +17,7 @@
       label: 'Status'
     },
     {
-      title: 'Bill for completed work',
+      title: 'Invoice completed installations',
       body: 'ZipBuilder calculates totals and prepares invoices and billing statements for completed installations.',
       screen: 'Billing statement',
       rows: [['Project', 'North Tower'], ['Unit 1201', '5 appliances'], ['Unit 1203', '5 appliances']],
@@ -30,7 +30,7 @@
 <section class="section" id="workflow" data-moment="pinned-chapters" aria-labelledby="workflow-title">
   <div class="wrap mo-pc__grid">
     <div class="mo-pc__text">
-      <h2 id="workflow-title">From site work to billing</h2>
+      <h2 id="workflow-title">Installation workflow</h2>
       <ol class="mo-pc__steps">
         {#each steps as step}
           <li class="mo-pc__step">
@@ -38,7 +38,7 @@
             <p>{step.body}</p>
             <figure class="mo-pc__visual mo-pc__visual--lit">
               <div class="ticket ui">
-                <div class="heading"><img src="/ZB.png" alt="" width="28" height="28">{step.screen}</div>
+                <div class="heading"><img loading="lazy" src="/ZB.png" alt="" width="28" height="28">{step.screen}</div>
                 {#each step.rows as [label, value]}
                   <div class="entry"><span>{label}</span><strong>{value}</strong></div>
                 {/each}
@@ -80,11 +80,15 @@
   .entry span { color: #556270; flex-shrink: 0; }
   strong { font-weight: 500; text-align: right; }
   .result { padding-bottom: 0; }
-  .result strong { color: #a0380f; }
+  .result strong { color: #8e310e; }
   @media (max-width: 1199px), (max-height: 720px) {
     .ticket { padding: 16px; font-size: 14px; }
     .entry, .result { padding-block: 8px; }
     .heading { padding-bottom: 8px; font-size: 16px; }
+  }
+  @media (max-width: 639px) {
+    #workflow .mo-pc__steps { gap: 48px; }
+    .ticket { padding: 20px 16px; }
   }
   @media (max-width: 1023px) {
     .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; padding: 16px; }

@@ -18,7 +18,7 @@
         <p class="hero__lead">Track installations across high-rise projects, share blockers with distributors and bill for completed work.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#waitlist">Join the waitlist</a>
-          <a class="btn btn--secondary" href="#units">Try the unit tracker</a>
+          <a class="btn btn--secondary" href="#units">Try the 30-unit demo</a>
         </div>
       </div>
       <div class="hero__window" data-fx="gradient-mesh" data-fx-seed="12"
