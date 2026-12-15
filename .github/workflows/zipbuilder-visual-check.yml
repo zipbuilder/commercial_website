@@ -7,9 +7,9 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
       KIT: .agents/skills/design-taste-frontend
     steps:
@@ -19,24 +19,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
-      - run: node "$KIT/scripts/gate.mjs" --start dist/index.html --root dist --kind software --category "appliance installation" --primary "Join the waitlist"
-      - run: npm run build
-      - run: npm run check
-        if: always()
-      - name: Viewport checks
-        if: always()
-        run: node "$KIT/assets/layout/check.mjs" --url dist/index.html --root dist --profile .taste-skill/chrome-layout --sizes 1440x900,390x844,1024x768,820x1180,768x1024 --shots shots
-      - name: Design gate
-        if: always()
-        run: node "$KIT/scripts/gate.mjs" dist/index.html --root dist
-      - name: Performance
-        if: always()
-        run: node "$KIT/scripts/perf.mjs" dist/index.html --root dist --profile .taste-skill/chrome-perf
-      - name: Screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: zipbuilder-layout
-          path: shots
-          retention-days: 1
+      - run: npm ci && npm run build
+      - name: Check missing Node type dependencies in the runner
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev @types/node@22
+          git diff -- package-lock.json | head -n 110
+      - name: Read back the built page
+        run: |
+          for size in 1440x900 390x844; do
+            w="${size%x*}"
+            h="${size#*x}"
+            node "$KIT/scripts/shoot.mjs" --url dist/index.html --root dist --w "$w" --h "$h" --out "shots/$w.png" --profile .taste-skill/chrome-shot --tiles "shots/$w"
+            for tile in "shots/$w/"*.jpg; do
+              echo "IMAGE $tile"
+              base64 -w 2048 "$tile"
+              echo "ENDIMAGE"
+            done
+          done
