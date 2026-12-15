@@ -44,12 +44,12 @@
   <section id="questions" class="section" aria-labelledby="questions-title">
     <div class="wrap grid">
       <div class="span-6 faq-intro">
+        <h2 id="questions-title">Common questions</h2>
         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true">
           <path d="M18 30h29a5 5 0 0 1 5 5v15l-8-6H26a8 8 0 0 1-8-8Z" fill="#ff6b35" stroke="#ff6b35"/>
           <path d="M4 15a9 9 0 0 1 9-9h20a9 9 0 0 1 9 9v11a9 9 0 0 1-9 9H15L4 43Z" fill="var(--bg)" stroke="currentColor"/>
           <path d="M18 17a5 5 0 1 1 7 4.6q-2 .9-2 3M23 29v.1" stroke="currentColor"/>
         </svg>
-        <h2 id="questions-title">Common questions</h2>
       </div>
       <div class="faq span-6">
         <div class="faq__item">
