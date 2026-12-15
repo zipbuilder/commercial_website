@@ -123,6 +123,9 @@
     .bar, .item, .unit-select { min-height: 56px; padding-inline: 16px; }
     .note { padding: 16px; }
   }
+  @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1080px) {
+    .bar, .item, .unit-select { min-height: min(6svh, 72px); }
+  }
   @media (max-width: 639px) {
     .app { font-size: 14px; }
     .bar strong { font-size: 16px; }

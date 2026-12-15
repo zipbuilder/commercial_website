@@ -100,3 +100,8 @@ footer#waitlist > .wrap {
 @media (max-width: 1023px) {
   .faq-intro { gap: 12px; font-size: 30px; }
 }
+
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 1080px) {
+  main > section.hero { --hpadb: 88px; }
+  #questions .faq__item { padding-bottom: 32px; }
+}
