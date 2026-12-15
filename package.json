@@ -7,7 +7,7 @@
     "predev": "node scripts/prepare-design.mjs",
     "prebuild": "node scripts/prepare-design.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json && tsc -p tsconfig.node.json"
   },

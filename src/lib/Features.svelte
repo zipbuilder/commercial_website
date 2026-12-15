@@ -42,7 +42,7 @@
                 {#each step.rows as [label, value]}
                   <div class="entry"><span>{label}</span><strong>{value}</strong></div>
                 {/each}
-                <div class="result"><span>{step.label}</span><strong>{step.result}</strong></div>
+                <div class="ticket-total"><span>{step.label}</span><strong>{step.result}</strong></div>
               </div>
             </figure>
           </li>
@@ -64,7 +64,7 @@
     font: 400 16px/1.4 var(--font-text);
     font-variant-numeric: tabular-nums;
   }
-  .entry, .result, .heading {
+  .entry, .ticket-total, .heading {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -76,19 +76,20 @@
     font-size: 20px;
     letter-spacing: -.03em;
   }
-  .entry, .result { justify-content: space-between; border-top: 1px solid var(--line); }
+  .entry, .ticket-total { justify-content: space-between; border-top: 1px solid var(--line); }
   .entry span { color: #556270; flex-shrink: 0; }
   strong { font-weight: 500; text-align: right; }
-  .result { padding-bottom: 0; }
-  .result strong { color: #8e310e; }
+  .ticket-total { padding-bottom: 0; }
+  .ticket-total strong { color: #8e310e; }
   @media (max-width: 1199px), (max-height: 720px) {
     .ticket { padding: 16px; font-size: 14px; }
-    .entry, .result { padding-block: 8px; }
+    .entry, .ticket-total { padding-block: 8px; }
     .heading { padding-bottom: 8px; font-size: 16px; }
   }
   @media (max-width: 639px) {
     #workflow .mo-pc__steps { gap: 48px; }
     .ticket { padding: 20px 16px; }
+    .entry { padding-block: 15px; }
   }
   @media (max-width: 1023px) {
     .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; padding: 16px; }

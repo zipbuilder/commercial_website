@@ -1,4 +1,4 @@
-<form class="form" name="waitlist" method="POST" action="/success.html" data-netlify="true">
+<form class="form" name="waitlist" method="POST" action="/success.html">
   <input type="hidden" name="form-name" value="waitlist">
   <div hidden>
     <label for="bot-field">Leave this field empty</label>
