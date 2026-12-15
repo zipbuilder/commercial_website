@@ -45,5 +45,9 @@
     </form>
     <!--app-html-->
     <script type="module" src="/src/main.ts"></script>
+    <!-- These public modules read the DOM after Svelte mounts or hydrates. -->
+    <script type="module" src="/taste/system.js"></script>
+    <script type="module" src="/taste/layout/layout.js"></script>
+    <script type="module" src="/taste/motion/motion.js"></script>
   </body>
 </html>
