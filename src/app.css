@@ -62,8 +62,9 @@
   #waitlist .footer__legal { align-items: flex-start; }
 }
 @media (max-width: 639px) {
-  #waitlist .form { gap: var(--s-4); }
-  #waitlist .footer__legal { flex-direction: column; gap: var(--s-3); }
+  #questions .faq__item { padding-bottom: 12px; }
+  #waitlist .form { gap: 10px; }
+  #waitlist .footer__legal { flex-direction: column; gap: 8px; }
 }
 @media (max-width: 370px) {
   .nav:not(.is-open) .nav__actions { display: none; }

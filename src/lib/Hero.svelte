@@ -13,7 +13,7 @@
   <div class="wrap">
     <div class="hero-text">
       <div class="hero__c">
-        <span class="pill"><span class="signal"></span>ZipBuilder AIMS <span class="muted">Waitlist open</span></span>
+        <span class="pill"><span class="signal"></span><span class="product-name">ZipBuilder AIMS</span>Waitlist open</span>
         <h1 id="hero-title">Software for appliance installers</h1>
         <p class="hero__lead">Track installations across high-rise projects, share blockers with distributors and bill for completed work.</p>
         <div class="btn-row">
@@ -77,7 +77,7 @@
     box-shadow: 0 0 0 3px #ffe3d8;
     margin-right: 4px;
   }
-  .pill .muted { padding-left: 8px; border-left: 1px solid var(--line); }
+  .pill .product-name { padding-right: 8px; border-right: 1px solid var(--line); }
   .summary {
     background: #fff;
     border-radius: var(--r-md);
@@ -140,14 +140,16 @@
     .overview { grid-template-columns: 62% 38%; }
     .progress { padding: 20px 16px; }
     .counts span { font-size: 13px; gap: 4px; }
+    .project-line { padding-block: 7px; }
     .project-line span:nth-child(2) { display: none; }
   }
   @media (max-width: 730px) {
+    .product-name { display: none; }
     .overview { grid-template-columns: 1fr; }
     .project-rows { display: none; }
     .model { height: 300px; border: 0; }
     .progress { padding: 12px; }
-    .counts strong { font-size: 28px; }
+    .counts strong { font-size: 23px; }
     .segments { margin: 4px 0; gap: 2px; }
     .segments i { height: 10px; }
     .project-bar { padding: 6px 12px; }

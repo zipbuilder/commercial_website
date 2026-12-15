@@ -8,6 +8,10 @@ permissions:
 
 jobs:
   verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1440, 820, 768, 390]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -24,7 +28,7 @@ jobs:
       - run: npm run check
       - run: node "$KIT/scripts/copy-lint.mjs" dist/index.html --kind software
       - name: Verify final alignment and consistency
-        run: timeout 600 node "$KIT/scripts/consistency.mjs" dist/index.html --root dist --quick --widths 1440,390 --profile .taste-skill/chrome-check --page software --category "appliance installation" --primary "Join the waitlist"
+        run: timeout 600 node "$KIT/scripts/consistency.mjs" dist/index.html --root dist --quick --widths ${{ matrix.width }} --rhythm-widths ${{ matrix.width }} --profile .taste-skill/chrome-check --page software --category "appliance installation" --primary "Join the waitlist"
   layout:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

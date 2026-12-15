@@ -86,10 +86,18 @@
     .entry, .ticket-total { padding-block: 8px; }
     .heading { padding-bottom: 8px; font-size: 16px; }
   }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #workflow .mo-pc__text { gap: 20px; }
+    #workflow .mo-pc__steps { gap: 16px; }
+    #workflow .mo-pc__step { padding-top: 12px; }
+    .entry { padding-block: 5px; }
+  }
   @media (max-width: 639px) {
-    #workflow .mo-pc__steps { gap: 48px; }
+    #workflow.section { min-height: min(200svh, 1740px); }
+    #workflow .mo-pc__step { border-left: 0; padding-left: 0; }
+    #workflow .mo-pc__steps { gap: 56px; }
     .ticket { padding: 20px 16px; }
-    .entry { padding-block: 15px; }
+    .entry { padding-block: 16px; }
   }
   @media (max-width: 1023px) {
     .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; padding: 16px; }
